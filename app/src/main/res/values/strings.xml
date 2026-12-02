@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Mwenda Furniture</string>
+    <string name="brand_works">MWENDA FURNITURE WORKS</string>
+    <string name="slogan">Built to Last. Made with Pride.</string>
+    <string name="tagline">Samani Bora na Imara</string>
+    <string name="location_info">Ikuti, mkabala na kanisa la FCPT, Mbeya</string>
+    <string name="phone_number">+255746916874</string>
+    <string name="whatsapp_display">+255 746 916 874</string>
+</resources>

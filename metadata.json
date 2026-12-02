@@ -1,0 +1,6 @@
+{
+  "name": "Mwenda Furniture",
+  "description": "Mwenda Furniture - Samani Bora na Imara Mbeya. Katalogi ya kisasa ya vitanda, makabati, sofa, meza na milango yenye mawasiliano ya haraka ya WhatsApp na usimamizi wa bidhaa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

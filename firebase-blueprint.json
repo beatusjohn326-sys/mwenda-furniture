@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "FurnitureItem": {
+      "title": "FurnitureItem",
+      "description": "Represents a wooden furniture product created and displayed in Mwenda Furniture catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The display name of the furniture item." },
+        "category": { "type": "string", "description": "Category such as Vitanda, Makabati, Sofa, Meza, Viti, Milango, Ofisi." },
+        "price": { "type": "integer", "description": "Current selling price in Tanzanian Shillings (TSh)." },
+        "description": { "type": "string", "description": "Detailed description of craftsmanship, timber quality, and finish." },
+        "imagePath": { "type": "string", "description": "Stored permanent image path, Base64 data URI, or URL." },
+        "woodType": { "type": "string", "description": "Type of timber used such as Mninga, Mkongo, Pine." },
+        "dimensions": { "type": "string", "description": "Physical dimensions such as 6x6 ft or standard." },
+        "iconEmoji": { "type": "string", "description": "Fallback decorative woodcraft emoji symbol." },
+        "isFavorite": { "type": "boolean", "description": "Default highlight flag." },
+        "stockQuantity": { "type": "integer", "description": "Available workshop stock quantity." },
+        "originalPrice": { "type": "integer", "description": "Optional pre-discount price for strike-through display." },
+        "isFeatured": { "type": "boolean", "description": "Highlight flag for featured storefront carousel." },
+        "soldCount": { "type": "integer", "description": "Number of units sold." },
+        "averageRating": { "type": "number", "description": "Average star rating from 0.0 to 5.0." },
+        "reviewCount": { "type": "integer", "description": "Total number of customer reviews." },
+        "creatorId": { "type": "string", "description": "The UID of the administrator who created the furniture entry." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "creatorId", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Important business announcements or new product broadcast alerts from Mwenda Furniture.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "targetProductId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "authorId", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Official app distribution and software version metadata.",
+      "type": "object",
+      "properties": {
+        "downloadUrl": { "type": "string" },
+        "playStoreUrl": { "type": "string" },
+        "latestVersionCode": { "type": "integer" },
+        "latestVersionName": { "type": "string" },
+        "releaseNotes": { "type": "string" },
+        "isApkAvailable": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["downloadUrl", "latestVersionCode", "latestVersionName", "updatedBy", "updatedAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered customer or admin profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "ADMIN"] },
+        "preferredLanguage": { "type": "string", "enum": ["sw", "en"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Customer shopping cart item synced in user subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "category": { "type": "string" },
+        "unitPrice": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "imagePath": { "type": "string" },
+        "iconEmoji": { "type": "string" },
+        "woodType": { "type": "string" },
+        "dimensions": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "unitPrice", "quantity", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Customer saved wishlist item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "addedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer furniture order with 7-step workshop & delivery status workflow.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "deliveryFee": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "status": {
+          "type": "string",
+          "enum": ["ORDER_PLACED", "CONFIRMED", "PROCESSING", "MANUFACTURING", "READY_FOR_DELIVERY", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"]
+        },
+        "paymentMethod": { "type": "string" },
+        "notes": { "type": "string" },
+        "needsCustomManufacturing": { "type": "boolean" },
+        "statusNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "customerName", "customerPhone", "deliveryAddress", "items", "subtotal", "deliveryFee", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Bilingual promotional banner and seasonal offer managed by Admin.",
+      "type": "object",
+      "properties": {
+        "titleSw": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "subtitleSw": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "targetCategory": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "accentColorKey": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleSw", "titleEn", "discountPercent", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer rating and review for a furniture item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "userId", "userName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "Persistent real-time buyer-to-seller conversation thread between a customer and Mwenda Furniture Works.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "PRODUCT_INQUIRY", "CUSTOM_SPEC"] },
+        "lastSenderRole": { "type": "string", "enum": ["CUSTOMER", "ADMIN"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadByCustomerCount": { "type": "integer" },
+        "unreadByAdminCount": { "type": "integer" },
+        "customerLastReadAt": { "type": "string", "format": "date-time" },
+        "adminLastReadAt": { "type": "string", "format": "date-time" },
+        "archived": { "type": "boolean" },
+        "relatedProductId": { "type": "integer" },
+        "relatedProductName": { "type": "string" },
+        "relatedOrderNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerId",
+        "customerName",
+        "lastMessageType",
+        "lastSenderRole",
+        "unreadByCustomerCount",
+        "unreadByAdminCount",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual buyer or seller message inside a Mwenda Chat conversation.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["CUSTOMER", "ADMIN"] },
+        "text": { "type": "string" },
+        "imageData": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "PRODUCT_INQUIRY", "CUSTOM_SPEC"] },
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "productPrice": { "type": "integer" },
+        "customDimensions": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerId",
+        "senderId",
+        "senderName",
+        "senderRole",
+        "messageType",
+        "deliveryStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/furniture/{furnitureId}": {
+      "schema": "FurnitureItem",
+      "description": "Public furniture catalog managed strictly by Admins."
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Workshop announcements broadcast to all users."
+    },
+    "/app_config/{configId}": {
+      "schema": "AppConfig",
+      "description": "App distribution configuration."
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminEntry",
+      "description": "Authorized admin registry."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profiles (accessible to owner and admins)."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": "CartItem",
+      "description": "Private customer shopping cart items."
+    },
+    "/users/{userId}/wishlist/{wishlistId}": {
+      "schema": "WishlistItem",
+      "description": "Private customer wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer furniture orders accessible to ordering customer and admins."
+    },
+    "/promotions/{promoId}": {
+      "schema": "Promotion",
+      "description": "Public promotional banners managed by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Public product ratings & reviews submitted by authenticated customers."
+    },
+    "/conversations/{conversationId}": {
+      "schema": "ChatConversation",
+      "description": "Customer-seller chat conversations scoped strictly to the owning customer and admins."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages belonging to a specific customer-seller conversation."
+    }
+  }
+}
