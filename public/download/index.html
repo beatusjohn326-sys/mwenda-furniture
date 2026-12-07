@@ -601,8 +601,8 @@
             const waUrl = 'https://wa.me/255746916874?text=' + waMsg;
 
             let imgHtml = '';
-            if (p.imagePath && (p.imagePath.startsWith('http://') || p.imagePath.startsWith('https://') || p.imagePath.startsWith('/'))) {
-                imgHtml = '<img src="' + escapeHtml(p.imagePath) + '" class="product-img" alt="' + name + '" loading="lazy" onerror="this.style.display='none'">';
+            if (p.imagePath && (p.imagePath.startsWith('http://') || p.imagePath.startsWith('https://') || p.imagePath.startsWith('/') || p.imagePath.startsWith('data:image/'))) {
+                imgHtml = '<img src="' + escapeHtml(p.imagePath) + '" class="product-img" alt="' + name + '" loading="lazy" onerror="this.hidden=true">';
             }
 
             html += '<div class="product-card">' +
